@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DesParty Exchange</title>
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+html, body {
+    width: 100%;
+    min-height: 100vh;
+    background: radial-gradient(circle at top right, #311068, #0c0a1d 65%, #070510);
+    color: #ffffff;
+}
+body {
+    display: block;
+    padding: 14px 12px 36px;
+}
+.app-card {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    background: rgba(24, 19, 48, 0.95);
+    border: 1px solid rgba(168, 85, 247, 0.35);
+    border-radius: 24px;
+    padding: 26px 18px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 30px rgba(139, 92, 246, 0.15);
+}
+#welcome-page, #closed-page, #success-page {
+    text-align: center;
+    padding: 24px 8px;
+}
+#closed-page, #family-page, #form-page, #success-page {
+    display: none;
+}
+.badge {
+    display: inline-block;
+    background: rgba(168, 85, 247, 0.18);
+    border: 1px solid rgba(192, 132, 252, 0.45);
+    color: #d8b4fe;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 16px;
+    border-radius: 999px;
+    margin-bottom: 22px;
+    letter-spacing: 0.6px;
+}
+.badge-closed {
+    background: rgba(239, 68, 68, 0.18);
+    border-color: rgba(248, 113, 113, 0.5);
+    color: #fca5a5;
+}
+.logo-ring {
+    width: 104px;
+    height: 104px;
+    margin: 0 auto 22px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7c3aed, #ec4899, #38bdf8);
+    padding: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 30px rgba(168, 85, 247, 0.5);
+    animation: pulseGlow 2.6s ease-in-out infinite;
+}
+.logo-ring-closed {
+    background: linear-gradient(135deg, #ef4444, #f59e0b);
+    box-shadow: 0 0 28px rgba(239, 68, 68, 0.4);
+    animation: none;
+}
+.logo-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #130e29;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+}
+@keyframes pulseGlow {
+    0%, 100% { transform: translateY(0); box-shadow: 0 0 22px rgba(168, 85, 247, 0.45); }
+    50% { transform: translateY(-6px); box-shadow: 0 0 38px rgba(236, 72, 153, 0.65); }
+}
+.welcome-en {
+    font-size: 26px;
+    font-weight: 800;
+    background: linear-gradient(90deg, #ffffff, #e9d5ff, #38bdf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+    line-height: 1.25;
+}
+.welcome-am {
+    font-size: 17px;
+    font-weight: 600;
+    color: #c4b5fd;
+    margin-bottom: 14px;
+}
+.welcome-note {
+    font-size: 15px;
+    line-height: 1.65;
+    color: #a5a3c2;
+    margin-bottom: 24px;
+}
+.schedule-pill {
+    display: inline-block;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(52, 211, 153, 0.4);
+    color: #6ee7b7;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+}
+.closed-box {
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(248, 113, 113, 0.4);
+    border-radius: 16px;
+    padding: 18px 14px;
+    color: #fecaca;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-top: 12px;
+}
+.main-btn {
+    width: 100%;
+    padding: 17px;
+    border: none;
+    border-radius: 14px;
+    font-size: 17px;
+    font-weight: 700;
+    color: #ffffff;
+    cursor: pointer;
+    background: linear-gradient(90deg, #7c3aed, #db2777);
+    box-shadow: 0 10px 24px rgba(219, 39, 119, 0.35);
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+.main-btn:active {
+    transform: scale(0.98);
+}
+.chat-btn {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid rgba(56, 189, 248, 0.55);
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #e0f2fe;
+    background: rgba(14, 165, 233, 0.22);
+    text-decoration: none;
+    display: block;
+    text-align: center;
+    margin-bottom: 12px;
+}
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.top-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: #f5f3ff;
+}
+.top-sub {
+    font-size: 13px;
+    color: #a78bfa;
+    margin-top: 4px;
+}
+.back-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #e2e8f0;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+.family-intro {
+    font-size: 15px;
+    color: #cbd5e1;
+    margin-bottom: 18px;
+    line-height: 1.55;
+}
+.family-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.family-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px;
+    border-radius: 16px;
+    border: 1px solid rgba(168, 85, 247, 0.4);
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.18), rgba(15, 11, 34, 0.9));
+    color: #ffffff;
+    cursor: pointer;
+    text-align: left;
+}
+.family-btn:active {
+    transform: scale(0.98);
+    border-color: #ec4899;
+}
+.family-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.family-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #7c3aed, #db2777);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    flex-shrink: 0;
+}
+.family-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: #f8fafc;
+}
+.family-en {
+    font-size: 13px;
+    color: #c4b5fd;
+    margin-top: 2px;
+}
+.family-arrow {
+    font-size: 20px;
+    color: #c084fc;
+}
+.selected-pill {
+    display: inline-block;
+    background: rgba(168, 85, 247, 0.24);
+    border: 1px solid rgba(192, 132, 252, 0.55);
+    color: #f3e8ff;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-top: 6px;
+}
+.step-box {
+    width: 100%;
+    background: rgba(15, 11, 34, 0.72);
+    border: 1px solid rgba(139, 92, 246, 0.25);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+.step-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #e9d5ff;
+    margin-bottom: 10px;
+}
+.step-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7c3aed, #ec4899);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.hint-note {
+    font-size: 12.5px;
+    color: #fde68a;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    border-radius: 10px;
+    padding: 8px 11px;
+    margin-bottom: 11px;
+    line-height: 1.5;
+}
+.sub-label {
+    display: block;
+    font-size: 13px;
+    color: #cbd5e1;
+    margin: 12px 0 6px;
+}
+.sub-label:first-of-type {
+    margin-top: 4px;
+}
+.upload-area {
+    width: 100%;
+    border: 2px dashed rgba(192, 132, 252, 0.55);
+    background: rgba(124, 58, 237, 0.09);
+    border-radius: 14px;
+    padding: 20px 14px;
+    text-align: center;
+    cursor: pointer;
+}
+.upload-area.done {
+    border-color: rgba(52, 211, 153, 0.7);
+    background: rgba(16, 185, 129, 0.08);
+}
+.upload-icon {
+    font-size: 32px;
+    margin-bottom: 6px;
+}
+.upload-text {
+    font-size: 14px;
+    color: #e2e8f0;
+    line-height: 1.45;
+}
+.hidden-file {
+    display: none;
+}
+.preview-img {
+    display: none;
+    width: 100%;
+    max-height: 220px;
+    object-fit: contain;
+    border-radius: 10px;
+    margin-top: 12px;
+    border: 1px solid rgba(192, 132, 252, 0.45);
+}
+.crop-trigger-btn {
+    display: none;
+    width: 100%;
+    margin-top: 10px;
+    padding: 11px 14px;
+    border-radius: 11px;
+    border: 1px solid rgba(212, 175, 55, 0.6);
+    background: rgba(212, 175, 55, 0.14);
+    color: #fde68a;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.crop-trigger-btn:active {
+    transform: scale(0.98);
+}
+.phone-wrap {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid rgba(167, 139, 250, 0.32);
+    background: rgba(255, 255, 255, 0.06);
+    overflow: hidden;
+}
+.phone-wrap:focus-within {
+    border-color: #c084fc;
+    background: rgba(139, 92, 246, 0.12);
+}
+.phone-prefix {
+    padding: 15px 14px;
+    background: rgba(124, 58, 237, 0.28);
+    color: #f3e8ff;
+    font-size: 16px;
+    font-weight: 700;
+    border-right: 1px solid rgba(167, 139, 250, 0.28);
+    user-select: none;
+    flex-shrink: 0;
+}
+.phone-wrap input {
+    border: none;
+    background: transparent;
+    border-radius: 0;
+}
+input[type="text"],
+input[type="tel"] {
+    width: 100%;
+    padding: 15px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(167, 139, 250, 0.32);
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    font-size: 16px;
+    outline: none;
+}
+input[type="text"]:focus {
+    border-color: #c084fc;
+    background: rgba(139, 92, 246, 0.12);
+}
+input::placeholder {
+    color: #7c789a;
+}
+.confirm-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    background: rgba(124, 58, 237, 0.12);
+    border: 1px solid rgba(192, 132, 252, 0.38);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 16px;
+    cursor: pointer;
+}
+.confirm-box input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    accent-color: #10b981;
+    flex-shrink: 0;
+}
+.confirm-text {
+    font-size: 13.5px;
+    color: #e2e8f0;
+    line-height: 1.55;
+}
+.submit-btn {
+    width: 100%;
+    padding: 17px;
+    border: none;
+    border-radius: 14px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+    cursor: pointer;
+    background: linear-gradient(90deg, #10b981, #059669);
+    box-shadow: 0 10px 24px rgba(16, 185, 129, 0.32);
+}
+.submit-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+.msg-box {
+    display: none;
+    margin-top: 14px;
+    padding: 13px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+}
+.msg-error {
+    background: rgba(239, 68, 68, 0.18);
+    border: 1px solid rgba(239, 68, 68, 0.55);
+    color: #fca5a5;
+}
+.order-pill {
+    display: inline-block;
+    background: rgba(16, 185, 129, 0.16);
+    border: 1px solid rgba(52, 211, 153, 0.45);
+    color: #6ee7b7;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+}
+.success-icon {
+    font-size: 56px;
+    margin-bottom: 12px;
+}
+.success-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #34d399;
+    margin-bottom: 10px;
+}
+.success-desc {
+    font-size: 14.5px;
+    color: #cbd5e1;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+.sent-card-preview {
+    display: none;
+    width: 100%;
+    border-radius: 16px;
+    border: 1px solid rgba(212, 175, 55, 0.6);
+    margin-bottom: 18px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+}
+
+/* National ID Crop Modal */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(5, 3, 14, 0.92);
+    z-index: 9999;
+    padding: 16px 12px;
+    overflow-y: auto;
+}
+.modal-card {
+    width: 100%;
+    max-width: 500px;
+    margin: 18px auto;
+    background: #171230;
+    border: 1px solid rgba(212, 175, 55, 0.6);
+    border-radius: 20px;
+    padding: 18px 16px;
+}
+.modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+.modal-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fde68a;
+}
+.modal-close {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: #ffffff;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+.modal-hint {
+    font-size: 12.5px;
+    color: #cbd5e1;
+    margin-bottom: 12px;
+    line-height: 1.45;
+}
+.crop-canvas-wrap {
+    position: relative;
+    width: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2px solid #d4af37;
+    background: #090612;
+}
+#crop-canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    touch-action: none;
+    cursor: grab;
+}
+.crop-controls {
+    margin-top: 14px;
+}
+.zoom-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    color: #e9d5ff;
+}
+.zoom-row input[type="range"] {
+    flex: 1;
+    accent-color: #d4af37;
+}
+.crop-btn-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+.crop-sec-btn {
+    padding: 12px;
+    border-radius: 11px;
+    border: 1px solid rgba(192, 132, 252, 0.4);
+    background: rgba(124, 58, 237, 0.2);
+    color: #f3e8ff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.crop-action-row {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 10px;
+}
+.crop-skip-btn {
+    padding: 14px 10px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.crop-apply-btn {
+    padding: 14px 10px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #10b981, #059669);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="app-card">
+
+    <div id="closed-page">
+        <div class="badge badge-closed">🔒 SERVICE CLOSED</div>
+        <div class="logo-ring logo-ring-closed">
+            <div class="logo-inner">⏳</div>
+        </div>
+        <h1 class="welcome-en">DesParty Exchange</h1>
+        <p class="welcome-am">የኤክስቼንጅ አገልግሎት ዛሬ ዝግ ነው</p>
+        <div class="closed-box">
+            የዳይመንድ ኤክስቼንጅ ፎርም የሚሰራው <strong>ከሰኞ እስከ አርብ (5 ቀናት)</strong> ብቻ ነው።<br><br>
+            <strong>ቅዳሜ እና እሁድ</strong> አገልግሎቱ ዝግ ስለሆነ እባክዎ ከሰኞ ጀምሮ ተመልሰው ይሞክሩ። እናመሰግናለን!
+        </div>
+    </div>
+
+    <div id="welcome-page">
+        <div class="badge">✨ FAST &amp; TRUSTED EXCHANGE</div>
+        <div class="logo-ring">
+            <div class="logo-inner">💎</div>
+        </div>
+        <h1 class="welcome-en">Welcome to DesParty Exchange</h1>
+        <p class="welcome-am">እንኳን ወደ ደስ ፓርቲ ኤክስቼንጅ በደህና መጡ</p>
+        <div class="schedule-pill">🗓️ የሥራ ቀናት፦ ከሰኞ እስከ አርብ (ቅዳሜና እሁድ ዝግ)</div>
+        <p class="welcome-note">
+            የዳይመንድ ኤክስቼንጅ አገልግሎት ለማግኘት ከታች ያለውን ቁልፍ ተጭነው ፋሚሊዎን ይምረጡና ፎርሙን በትክክል ይሙሉ።
+        </p>
+        <button type="button" id="open-family-btn" class="main-btn">ወደ ፎርሙ ይግቡ →</button>
+    </div>
+
+    <div id="family-page">
+        <div class="top-bar">
+            <div>
+                <div class="top-title">👑 ፋሚሊዎን ይምረጡ</div>
+                <div class="top-sub">የማን ፋሚሊ (ልጅ) ነዎት?</div>
+            </div>
+            <button type="button" id="back-to-welcome-btn" class="back-btn">← ተመለስ</button>
+        </div>
+
+        <p class="family-intro">
+            መረጃዎ በቀጥታ ወደ ራስዎ ኤጀንት እንዲገባ ከታች ካሉት ሶስት ፋሚሊዎች ውስጥ የእርስዎን ይጫኑ፦
+        </p>
+
+        <div class="family-list">
+            <button type="button" class="family-btn" data-family="selina">
+                <div class="family-left">
+                    <div class="family-icon">💎</div>
+                    <div>
+                        <div class="family-name">ሰሊና ፋሚሊ</div>
+                        <div class="family-en">Selina Family</div>
+                    </div>
+                </div>
+                <span class="family-arrow">→</span>
+            </button>
+
+            <button type="button" class="family-btn" data-family="qal">
+                <div class="family-left">
+                    <div class="family-icon">✨</div>
+                    <div>
+                        <div class="family-name">ቃል ፋሚሊ</div>
+                        <div class="family-en">Qal Family</div>
+                    </div>
+                </div>
+                <span class="family-arrow">→</span>
+            </button>
+
+            <button type="button" class="family-btn" data-family="dawud">
+                <div class="family-left">
+                    <div class="family-icon">👑</div>
+                    <div>
+                        <div class="family-name">ዳውድ ፋሚሊ</div>
+                        <div class="family-en">Dawud Family</div>
+                    </div>
+                </div>
+                <span class="family-arrow">→</span>
+            </button>
+        </div>
+    </div>
+
+    <div id="form-page">
+        <div class="top-bar">
+            <div>
+                <div class="top-title">💎 DesParty Exchange</div>
+                <div id="selected-family-pill" class="selected-pill">👑 ዳውድ ፋሚሊ</div>
+            </div>
+            <button type="button" id="back-to-family-btn" class="back-btn">← ፋሚሊ ቀይር</button>
+        </div>
+
+        <form id="exchange-form">
+            <div class="step-box">
+                <div class="step-label">
+                    <span class="step-num">1</span>
+                    <span>ናሽናል አይዲ - የፊት ገጽ (National ID Front)</span>
+                </div>
+                <div class="hint-note">✅ የፋይዳ / ናሽናል አይዲ የፊት ገጽ ብቻ ያስገቡ (መሬት/ጠረጴዛ ካለበት ሲከፈትልዎት ክሮፕ ያድርጉ)።</div>
+                <div class="upload-area" id="id-front-trigger">
+                    <div class="upload-icon">🪪</div>
+                    <div class="upload-text" id="id-front-text">የናሽናል አይዲ የፊት ገጽ (Front) ፎቶ ለማስገባት እዚህ ይጫኑ</div>
+                    <img id="id-front-preview" class="preview-img" alt="National ID Front">
+                </div>
+                <button type="button" id="crop-front-btn" class="crop-trigger-btn">✂️ እንደገና ክሮፕ / ዙም አድርግ</button>
+                <input type="file" id="id-front-input" class="hidden-file" accept="image/*">
+            </div>
+
+            <div class="step-box">
+                <div class="step-label">
+                    <span class="step-num">2</span>
+                    <span>ናሽናል አይዲ - የኋላ ገጽ (National ID Back)</span>
+                </div>
+                <div class="hint-note">✅ የፋይዳ / ናሽናል አይዲ የኋላ ገጽ (QR ኮድ ያለበት) ብቻ ያስገቡ — ከፊት ገጹ ጋር አንድ ዓይነት ፎቶ አይቀበልም።</div>
+                <div class="upload-area" id="id-back-trigger">
+                    <div class="upload-icon">🪪</div>
+                    <div class="upload-text" id="id-back-text">የናሽናል አይዲ የኋላ ገጽ (Back) ፎቶ ለማስገባት እዚህ ይጫኑ</div>
+                    <img id="id-back-preview" class="preview-img" alt="National ID Back">
+                </div>
+                <button type="button" id="crop-back-btn" class="crop-trigger-btn">✂️ እንደገና ክሮፕ / ዙም አድርግ</button>
+                <input type="file" id="id-back-input" class="hidden-file" accept="image/*">
+            </div>
+
+            <div class="step-box">
+                <div class="step-label">
+                    <span class="step-num">3</span>
+                    <span>የዳይመንድ እና ኮይን ባላንስ ስክሪን ሻት</span>
+                </div>
+                <div class="hint-note">✅ ዳይመንድ እና ኮይን አንድ ላይ የሚታይበት ገጽ ብቻ ይላኩ (❌ My Income ገጽ አይቀበልም)።</div>
+                <div class="upload-area" id="balance-trigger">
+                    <div class="upload-icon">📸</div>
+                    <div class="upload-text" id="balance-text">የዳይመንድ እና ኮይን ባላንስ ስክሪን ሻት ለማስገባት እዚህ ይጫኑ</div>
+                    <img id="balance-preview" class="preview-img" alt="Balance Screenshot">
+                </div>
+                <input type="file" id="balance-input" class="hidden-file" accept="image/*">
+            </div>
+
+            <div class="step-box">
+                <div class="step-label">
+                    <span class="step-num">4</span>
+                    <span>ስልክ ቁጥሮች (+251 9 ብቻ)</span>
+                </div>
+                <label class="sub-label" for="phone1">ዋና ስልክ ቁጥር (1)</label>
+                <div class="phone-wrap">
+                    <span class="phone-prefix">+251</span>
+                    <input type="tel" id="phone1" inputmode="numeric" maxlength="10" placeholder="911223344" required>
+                </div>
+                <label class="sub-label" for="phone2">ሁለተኛ ስልክ ቁጥር (2)</label>
+                <div class="phone-wrap">
+                    <span class="phone-prefix">+251</span>
+                    <input type="tel" id="phone2" inputmode="numeric" maxlength="10" placeholder="922334455" required>
+                </div>
+            </div>
+
+            <div class="step-box">
+                <div class="step-label">
+                    <span class="step-num">5</span>
+                    <span>የቴሌግራም ዩዘር ኔም</span>
+                </div>
+                <input type="text" id="tg-username" placeholder="ምሳሌ፡ @username" required>
+            </div>
+
+            <div class="step-box">
+                <div class="step-label">
+                    <span class="step-num">6</span>
+                    <span>የደስ ፓርቲ አይዲ (DesParty ID)</span>
+                </div>
+                <input type="text" id="desparty-id" inputmode="numeric" placeholder="ቁጥር ብቻ (ምሳሌ፡ 131702964)" required>
+            </div>
+
+            <label class="confirm-box" for="confirm-check">
+                <input type="checkbox" id="confirm-check">
+                <span class="confirm-text">
+                    ያስገባሁት ትክክለኛ <strong>ናሽናል አይዲ (ፋይዳ - ፊትና ኋላ)</strong> እና <strong>ዳይመንድ + ኮይን አንድ ላይ የሚታይበት</strong> ስክሪን ሻት (My Income ያልሆነ) መሆኑን አረጋግጣለሁ።
+                </span>
+            </label>
+
+            <button type="submit" id="submit-btn" class="submit-btn">ላክ</button>
+            <div id="error-box" class="msg-box msg-error"></div>
+        </form>
+    </div>
+
+    <div id="success-page">
+        <div class="success-icon">✅</div>
+        <h2 class="success-title">በተሳካ ሁኔታ ተልኳል!</h2>
+        <div id="order-id-pill" class="order-pill">የትዕዛዝ ቁጥር፦ #DP-0000</div>
+        <p id="success-desc" class="success-desc">
+            መረጃዎ በአንድ የተቀናበረ ካርድ ወደ ኤጀንትዎ በተሳካ ሁኔታ ተልኳል።
+        </p>
+        <img id="sent-card-preview" class="sent-card-preview" alt="Sent Summary Card">
+        <a id="agent-chat-btn" class="chat-btn" href="https://t.me/dev8680" target="_blank" rel="noopener">💬 ኤጀንቱን በቴሌግራም አውራ</a>
+        <button type="button" id="new-form-btn" class="main-btn">ወደ መነሻ ተመለስ</button>
+    </div>
+
+</div>
+
+<!-- National ID Auto Crop / Zoom Modal -->
+<div id="crop-modal" class="modal-overlay">
+    <div class="modal-card">
+        <div class="modal-head">
+            <div id="crop-modal-title" class="modal-title">✂️ ናሽናል አይዲ አስተካክል</div>
+            <button type="button" id="crop-close-btn" class="modal-close">✕</button>
+        </div>
+        <p class="modal-hint">
+            መታወቂያው ብቻ በወርቃማው ሳጥን ውስጥ እንዲገባ በጣትዎ እየጎተቱ ያንቀሳቅሱና ዙም ያድርጉ (ፎቶው ንጹህ ከሆነ «እንዳለ ይቅር» ይጫኑ)።
+        </p>
+        <div class="crop-canvas-wrap">
+            <canvas id="crop-canvas" width="790" height="500"></canvas>
+        </div>
+        <div class="crop-controls">
+            <div class="zoom-row">
+                <span>🔍 ዙም</span>
+                <input type="range" id="crop-zoom" min="1" max="3.8" step="0.05" value="1">
+            </div>
+            <div class="crop-btn-row">
+                <button type="button" id="crop-rotate-btn" class="crop-sec-btn">🔄 90° አዙር</button>
+                <button type="button" id="crop-reset-btn" class="crop-sec-btn">↩️ መጀመሪያ መልስ</button>
+            </div>
+            <div class="crop-action-row">
+                <button type="button" id="crop-skip-btn" class="crop-skip-btn">እንዳለ ይቅር</button>
+                <button type="button" id="crop-apply-btn" class="crop-apply-btn">✅ ክሮፕ አጽድቅ</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+var FAMILIES = {
+    selina: {
+        name: "ሰሊና ፋሚሊ",
+        enName: "SELINA FAMILY",
+        botToken: "9240683578:AAEj9WTl0qTiuvf_gJq1Tj301k4dPMrB0zU",
+        chatId: "969264757",
+        username: "Seli2707"
+    },
+    qal: {
+        name: "ቃል ፋሚሊ",
+        enName: "QAL FAMILY",
+        botToken: "9075573188:AAGzzLZ3vVXYTAt4Pc8-aea1Y4kVgj0PWfs",
+        chatId: "1137375751",
+        username: "Fifialex"
+    },
+    dawud: {
+        name: "ዳውድ ፋሚሊ",
+        enName: "DAWUD FAMILY",
+        botToken: "9176016704:AAG29ccC5xJ64jQBeCj9vMpDHj8wogU7xjY",
+        chatId: "7236657457",
+        username: "dev8680"
+    }
+};
+
+var selectedFamilyKey = "dawud";
+var uploadedRaw = { front: "", back: "", balance: "" };
+var finalImageSrc = { front: "", back: "", balance: "" };
+
+var closedPage = document.getElementById("closed-page");
+var welcomePage = document.getElementById("welcome-page");
+var familyPage = document.getElementById("family-page");
+var formPage = document.getElementById("form-page");
+var successPage = document.getElementById("success-page");
+
+var openFamilyBtn = document.getElementById("open-family-btn");
+var backToWelcomeBtn = document.getElementById("back-to-welcome-btn");
+var backToFamilyBtn = document.getElementById("back-to-family-btn");
+var newFormBtn = document.getElementById("new-form-btn");
+
+var familyButtons = document.querySelectorAll(".family-btn");
+var selectedFamilyPill = document.getElementById("selected-family-pill");
+var orderIdPill = document.getElementById("order-id-pill");
+var successDesc = document.getElementById("success-desc");
+var sentCardPreview = document.getElementById("sent-card-preview");
+var agentChatBtn = document.getElementById("agent-chat-btn");
+
+var idFrontInput = document.getElementById("id-front-input");
+var idFrontPreview = document.getElementById("id-front-preview");
+var idFrontText = document.getElementById("id-front-text");
+var idFrontTrigger = document.getElementById("id-front-trigger");
+var cropFrontBtn = document.getElementById("crop-front-btn");
+
+var idBackInput = document.getElementById("id-back-input");
+var idBackPreview = document.getElementById("id-back-preview");
+var idBackText = document.getElementById("id-back-text");
+var idBackTrigger = document.getElementById("id-back-trigger");
+var cropBackBtn = document.getElementById("crop-back-btn");
+
+var balanceInput = document.getElementById("balance-input");
+var balancePreview = document.getElementById("balance-preview");
+var balanceText = document.getElementById("balance-text");
+var balanceTrigger = document.getElementById("balance-trigger");
+
+var confirmCheck = document.getElementById("confirm-check");
+var exchangeForm = document.getElementById("exchange-form");
+var submitBtn = document.getElementById("submit-btn");
+var errorBox = document.getElementById("error-box");
+
+// Crop Modal Elements & State
+var cropModal = document.getElementById("crop-modal");
+var cropModalTitle = document.getElementById("crop-modal-title");
+var cropCanvas = document.getElementById("crop-canvas");
+var cropCtx = cropCanvas.getContext("2d");
+var cropZoomInput = document.getElementById("crop-zoom");
+var cropRotateBtn = document.getElementById("crop-rotate-btn");
+var cropResetBtn = document.getElementById("crop-reset-btn");
+var cropSkipBtn = document.getElementById("crop-skip-btn");
+var cropApplyBtn = document.getElementById("crop-apply-btn");
+var cropCloseBtn = document.getElementById("crop-close-btn");
+
+var cropState = {
+    slotKey: null,
+    img: null,
+    zoom: 1,
+    rot: 0,
+    panX: 0,
+    panY: 0,
+    dragging: false,
+    lastX: 0,
+    lastY: 0
+};
+
+function getEthiopiaNow() {
+    return new Date(Date.now() + 3 * 60 * 60 * 1000);
+}
+
+function isServiceOpen() {
+    if (window.location.search.indexOf("preview=1") !== -1) {
+        return true;
+    }
+    var eatDay = getEthiopiaNow().getUTCDay();
+    return eatDay >= 1 && eatDay <= 5;
+}
+
+function showError(msg) {
+    errorBox.textContent = msg;
+    errorBox.style.display = "block";
+}
+
+function initSchedule() {
+    if (!isServiceOpen()) {
+        welcomePage.style.display = "none";
+        closedPage.style.display = "block";
+    } else {
+        closedPage.style.display = "none";
+        welcomePage.style.display = "block";
+    }
+}
+
+initSchedule();
+
+function bindUpload(slotKey, triggerEl, inputEl, previewEl, textEl, cropBtnEl, autoOpenCrop, doneLabel, defaultLabel) {
+    triggerEl.addEventListener("click", function () {
+        inputEl.click();
+    });
+    inputEl.addEventListener("change", function () {
+        var file = this.files[0];
+        if (!file) {
+            return;
+        }
+        var reader = new FileReader();
+        reader.onload = function (e) {
+            var dataUrl = e.target.result;
+            var otherKeys = ["front", "back", "balance"];
+            for (var k = 0; k < otherKeys.length; k++) {
+                var other = otherKeys[k];
+                if (other !== slotKey && uploadedRaw[other] && uploadedRaw[other] === dataUrl) {
+                    inputEl.value = "";
+                    uploadedRaw[slotKey] = "";
+                    finalImageSrc[slotKey] = "";
+                    previewEl.style.display = "none";
+                    triggerEl.classList.remove("done");
+                    textEl.textContent = defaultLabel;
+                    if (cropBtnEl) {
+                        cropBtnEl.style.display = "none";
+                    }
+                    showError("❌ ተመሳሳይ ፎቶ ሁለት ቦታ ማስገባት አይቻልም! እባክዎ ትክክለኛውን የተለየ ፎቶ ይምረጡ።");
+                    return;
+                }
+            }
+            uploadedRaw[slotKey] = dataUrl;
+            finalImageSrc[slotKey] = dataUrl;
+            previewEl.src = dataUrl;
+            previewEl.style.display = "block";
+            triggerEl.classList.add("done");
+            textEl.textContent = doneLabel;
+            if (cropBtnEl) {
+                cropBtnEl.style.display = "block";
+                cropBtnEl.textContent = "✂️ ካርዱን ብቻ ክሮፕ / ዙም አድርግ";
+            }
+            errorBox.style.display = "none";
+            if (autoOpenCrop) {
+                openCropper(slotKey);
+            }
+        };
+        reader.readAsDataURL(file);
+    });
+}
+
+bindUpload(
+    "front", idFrontTrigger, idFrontInput, idFrontPreview, idFrontText, cropFrontBtn, true,
+    "✅ ናሽናል አይዲ የፊት ገጽ ተመርጧል (ለመቀየር ይጫኑ)",
+    "የናሽናል አይዲ የፊት ገጽ (Front) ፎቶ ለማስገባት እዚህ ይጫኑ"
+);
+bindUpload(
+    "back", idBackTrigger, idBackInput, idBackPreview, idBackText, cropBackBtn, true,
+    "✅ ናሽናል አይዲ የኋላ ገጽ ተመርጧል (ለመቀየር ይጫኑ)",
+    "የናሽናል አይዲ የኋላ ገጽ (Back) ፎቶ ለማስገባት እዚህ ይጫኑ"
+);
+bindUpload(
+    "balance", balanceTrigger, balanceInput, balancePreview, balanceText, null, false,
+    "✅ የዳይመንድ እና ኮይን ባላንስ ተመርጧል (ለመቀየር ይጫኑ)",
+    "የዳይመንድ እና ኮይን ባላንስ ስክሪን ሻት ለማስገባት እዚህ ይጫኑ"
+);
+
+// --- Cropper Logic ---
+function drawCropper() {
+    var CW = cropCanvas.width;
+    var CH = cropCanvas.height;
+    cropCtx.clearRect(0, 0, CW, CH);
+    cropCtx.fillStyle = "#090612";
+    cropCtx.fillRect(0, 0, CW, CH);
+
+    if (!cropState.img) {
+        return;
+    }
+    var img = cropState.img;
+    var effW = (cropState.rot % 180 === 0) ? img.width : img.height;
+    var effH = (cropState.rot % 180 === 0) ? img.height : img.width;
+    var baseScale = Math.min(CW / effW, CH / effH);
+    var scale = baseScale * cropState.zoom;
+
+    cropCtx.save();
+    cropCtx.translate(CW / 2 + cropState.panX, CH / 2 + cropState.panY);
+    cropCtx.rotate(cropState.rot * Math.PI / 180);
+    cropCtx.drawImage(img, -(img.width * scale) / 2, -(img.height * scale) / 2, img.width * scale, img.height * scale);
+    cropCtx.restore();
+}
+
+function openCropper(slotKey) {
+    if (!uploadedRaw[slotKey]) {
+        return;
+    }
+    cropState.slotKey = slotKey;
+    cropState.zoom = 1;
+    cropState.rot = 0;
+    cropState.panX = 0;
+    cropState.panY = 0;
+    cropZoomInput.value = "1";
+    cropModalTitle.textContent = slotKey === "front"
+        ? "✂️ ናሽናል አይዲ - የፊት ገጽ (Front)"
+        : "✂️ ናሽናል አይዲ - የኋላ ገጽ (Back)";
+
+    var img = new Image();
+    img.onload = function () {
+        cropState.img = img;
+        cropModal.style.display = "block";
+        drawCropper();
+    };
+    img.src = uploadedRaw[slotKey];
+}
+
+cropFrontBtn.addEventListener("click", function () { openCropper("front"); });
+cropBackBtn.addEventListener("click", function () { openCropper("back"); });
+
+cropZoomInput.addEventListener("input", function () {
+    cropState.zoom = parseFloat(this.value) || 1;
+    drawCropper();
+});
+
+cropRotateBtn.addEventListener("click", function () {
+    cropState.rot = (cropState.rot + 90) % 360;
+    cropState.panX = 0;
+    cropState.panY = 0;
+    drawCropper();
+});
+
+cropResetBtn.addEventListener("click", function () {
+    cropState.zoom = 1;
+    cropState.rot = 0;
+    cropState.panX = 0;
+    cropState.panY = 0;
+    cropZoomInput.value = "1";
+    drawCropper();
+});
+
+cropSkipBtn.addEventListener("click", function () {
+    cropModal.style.display = "none";
+});
+
+cropCloseBtn.addEventListener("click", function () {
+    cropModal.style.display = "none";
+});
+
+cropApplyBtn.addEventListener("click", function () {
+    if (!cropState.slotKey) {
+        return;
+    }
+    var croppedUrl = cropCanvas.toDataURL("image/jpeg", 0.93);
+    finalImageSrc[cropState.slotKey] = croppedUrl;
+    if (cropState.slotKey === "front") {
+        idFrontPreview.src = croppedUrl;
+        cropFrontBtn.textContent = "✅ ክሮፕ ተደርጓል (እንደገና ለማስተካከል ይጫኑ)";
+    } else if (cropState.slotKey === "back") {
+        idBackPreview.src = croppedUrl;
+        cropBackBtn.textContent = "✅ ክሮፕ ተደርጓል (እንደገና ለማስተካከል ይጫኑ)";
+    }
+    cropModal.style.display = "none";
+});
+
+function getPointerPos(evt) {
+    if (evt.touches && evt.touches.length > 0) {
+        return { x: evt.touches[0].clientX, y: evt.touches[0].clientY };
+    }
+    return { x: evt.clientX, y: evt.clientY };
+}
+
+function startDrag(evt) {
+    evt.preventDefault();
+    var p = getPointerPos(evt);
+    cropState.dragging = true;
+    cropState.lastX = p.x;
+    cropState.lastY = p.y;
+}
+
+function moveDrag(evt) {
+    if (!cropState.dragging) {
+        return;
+    }
+    evt.preventDefault();
+    var p = getPointerPos(evt);
+    var rect = cropCanvas.getBoundingClientRect();
+    var ratio = cropCanvas.width / (rect.width || 1);
+    cropState.panX += (p.x - cropState.lastX) * ratio;
+    cropState.panY += (p.y - cropState.lastY) * ratio;
+    cropState.lastX = p.x;
+    cropState.lastY = p.y;
+    drawCropper();
+}
+
+function endDrag() {
+    cropState.dragging = false;
+}
+
+cropCanvas.addEventListener("mousedown", startDrag);
+window.addEventListener("mousemove", moveDrag);
+window.addEventListener("mouseup", endDrag);
+cropCanvas.addEventListener("touchstart", startDrag, { passive: false });
+cropCanvas.addEventListener("touchmove", moveDrag, { passive: false });
+cropCanvas.addEventListener("touchend", endDrag);
+
+// --- Navigation ---
+openFamilyBtn.addEventListener("click", function () {
+    if (!isServiceOpen()) {
+        initSchedule();
+        return;
+    }
+    welcomePage.style.display = "none";
+    familyPage.style.display = "block";
+    window.scrollTo(0, 0);
+});
+
+backToWelcomeBtn.addEventListener("click", function () {
+    familyPage.style.display = "none";
+    welcomePage.style.display = "block";
+    window.scrollTo(0, 0);
+});
+
+backToFamilyBtn.addEventListener("click", function () {
+    errorBox.style.display = "none";
+    formPage.style.display = "none";
+    familyPage.style.display = "block";
+    window.scrollTo(0, 0);
+});
+
+for (var i = 0; i < familyButtons.length; i++) {
+    familyButtons[i].addEventListener("click", function () {
+        var key = this.getAttribute("data-family");
+        selectedFamilyKey = key;
+        selectedFamilyPill.textContent = "👑 " + FAMILIES[key].name;
+        errorBox.style.display = "none";
+        familyPage.style.display = "none";
+        formPage.style.display = "block";
+        window.scrollTo(0, 0);
+    });
+}
+
+newFormBtn.addEventListener("click", function () {
+    exchangeForm.reset();
+    uploadedRaw = { front: "", back: "", balance: "" };
+    finalImageSrc = { front: "", back: "", balance: "" };
+    idFrontPreview.style.display = "none";
+    idBackPreview.style.display = "none";
+    balancePreview.style.display = "none";
+    cropFrontBtn.style.display = "none";
+    cropBackBtn.style.display = "none";
+    sentCardPreview.style.display = "none";
+    idFrontTrigger.classList.remove("done");
+    idBackTrigger.classList.remove("done");
+    balanceTrigger.classList.remove("done");
+    idFrontText.textContent = "የናሽናል አይዲ የፊት ገጽ (Front) ፎቶ ለማስገባት እዚህ ይጫኑ";
+    idBackText.textContent = "የናሽናል አይዲ የኋላ ገጽ (Back) ፎቶ ለማስገባት እዚህ ይጫኑ";
+    balanceText.textContent = "የዳይመንድ እና ኮይን ባላንስ ስክሪን ሻት ለማስገባት እዚህ ይጫኑ";
+    successPage.style.display = "none";
+    initSchedule();
+    window.scrollTo(0, 0);
+});
+
+// --- Helpers ---
+function validateEthPhone9(raw) {
+    var cleaned = raw.replace(/[\s\-()]/g, "");
+    if (cleaned.indexOf("+251") === 0) {
+        cleaned = cleaned.substring(4);
+    } else if (cleaned.indexOf("251") === 0) {
+        cleaned = cleaned.substring(3);
+    } else if (cleaned.indexOf("0") === 0) {
+        cleaned = cleaned.substring(1);
+    }
+    if (!/^9\d{8}$/.test(cleaned)) {
+        return null;
+    }
+    return "+251" + cleaned;
+}
+
+function formatSpacedPhone(p) {
+    return p.substring(0, 4) + " " + p.substring(4, 7) + " " + p.substring(7, 10) + " " + p.substring(10);
+}
+
+function escapeHtml(str) {
+    return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+}
+
+function pad2(n) {
+    return n < 10 ? "0" + n : "" + n;
+}
+
+function getEatTimestamp() {
+    var d = getEthiopiaNow();
+    var months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+    return pad2(d.getUTCDate()) + " " + months[d.getUTCMonth()] + " " + d.getUTCFullYear()
+        + " • " + pad2(d.getUTCHours()) + ":" + pad2(d.getUTCMinutes()) + " EAT";
+}
+
+function loadImage(src) {
+    return new Promise(function (resolve, reject) {
+        var img = new Image();
+        img.onload = function () { resolve(img); };
+        img.onerror = function () { reject(new Error("IMG_LOAD_FAIL")); };
+        img.src = src;
+    });
+}
+
+function drawRoundedRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+}
+
+function drawImageContain(ctx, img, x, y, w, h, pad) {
+    var innerW = w - pad * 2;
+    var innerH = h - pad * 2;
+    var scale = Math.min(innerW / img.width, innerH / img.height);
+    var drawW = img.width * scale;
+    var drawH = img.height * scale;
+    var dx = x + (w - drawW) / 2;
+    var dy = y + (h - drawH) / 2;
+    ctx.drawImage(img, dx, dy, drawW, drawH);
+}
+
+function drawFittedText(ctx, text, x, y, maxWidth, fontSize, weight, color) {
+    var size = fontSize;
+    ctx.fillStyle = color;
+    while (size > 16) {
+        ctx.font = weight + " " + size + "px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif";
+        if (ctx.measureText(text).width <= maxWidth) {
+            break;
+        }
+        size -= 2;
+    }
+    ctx.fillText(text, x, y);
+}
+
+function dataURLToBlob(dataUrl) {
+    var parts = dataUrl.split(",");
+    var mime = parts[0].match(/:(.*?);/)[1];
+    var bstr = atob(parts[1]);
+    var n = bstr.length;
+    var u8 = new Uint8Array(n);
+    while (n--) {
+        u8[n] = bstr.charCodeAt(n);
+    }
+    return new Blob([u8], { type: mime });
+}
+
+// --- Build Single Composed High-Res Card ---
+function buildSummaryCard(info) {
+    return Promise.all([
+        loadImage(info.balanceSrc),
+        loadImage(info.frontSrc),
+        loadImage(info.backSrc)
+    ]).then(function (imgs) {
+        var balanceImg = imgs[0];
+        var frontImg = imgs[1];
+        var backImg = imgs[2];
+
+        var W = 1200;
+        var H = 1760;
+        var canvas = document.createElement("canvas");
+        canvas.width = W;
+        canvas.height = H;
+        var ctx = canvas.getContext("2d");
+
+        // 1. Background
+        var bgGrad = ctx.createLinearGradient(0, 0, W, H);
+        bgGrad.addColorStop(0, "#1c103b");
+        bgGrad.addColorStop(0.55, "#0d091c");
+        bgGrad.addColorStop(1, "#06040d");
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Outer Gold Border
+        drawRoundedRect(ctx, 26, 26, W - 52, H - 52, 36);
+        ctx.strokeStyle = "rgba(212, 175, 55, 0.72)";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        // 2. Header
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "800 52px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif";
+        ctx.fillText("DESPARTY 💎", 60, 106);
+
+        var goldGrad = ctx.createLinearGradient(60, 120, 440, 162);
+        goldGrad.addColorStop(0, "#fef08a");
+        goldGrad.addColorStop(1, "#d4af37");
+        ctx.fillStyle = goldGrad;
+        ctx.font = "800 48px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif";
+        ctx.fillText("EXCHANGE", 60, 158);
+
+        ctx.fillStyle = "#a5a3c2";
+        ctx.font = "600 20px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif";
+        ctx.fillText("EXCHANGE REQUEST SUMMARY  •  " + info.timestamp, 60, 196);
+
+        // Top-right Gold Badge
+        var badgeText = "👑 " + info.orderId + " • " + info.familyEn;
+        ctx.font = "800 24px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif";
+        var badgeW = Math.max(380, ctx.measureText(badgeText).width + 52);
+        var badgeX = W - 60 - badgeW;
+        drawRoundedRect(ctx, badgeX, 66, badgeW, 68, 18);
+        var pillGrad = ctx.createLinearGradient(badgeX, 66, badgeX + badgeW, 134);
+        pillGrad.addColorStop(0, "#fde047");
+        pillGrad.addColorStop(1, "#ca8a04");
+        ctx.fillStyle = pillGrad;
+        ctx.fill();
+        ctx.fillStyle = "#1a1000";
+        ctx.textAlign = "center";
+        ctx.fillText(badgeText, badgeX + badgeW / 2, 108);
+        ctx.textAlign = "left";
+
+        // 3. Frame 1: Diamond & Coin Balance
+        drawRoundedRect(ctx, 54, 226, 1092, 690, 26);
+        ctx.fillStyle = "rgba(30, 22, 58, 0.85)";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(168, 85, 247, 0.55)";
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        ctx.fillStyle = "#d8b4fe";
+        ctx.font = "700 25px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif";
+        ctx.fillText("💎 1. DIAMOND & COIN BALANCE", 84, 272);
+
+        drawRoundedRect(ctx, 76, 294, 1048, 598, 18);
+        ctx.fillStyle = "#080612";
+        ctx.fill();
+        ctx.save();
+        drawRoundedRect(ctx, 76, 294, 1048, 598, 18);
+        ctx.clip();
+        drawImageContain(ctx, balanceImg, 76, 294, 1048, 598, 10);
+        ctx.restore();
+
+        // 4. Frame 2: National ID Front
+        drawRoundedRect(ctx, 54, 944, 532, 434, 26);
+        ctx.fillStyle = "rgba(30, 22, 58, 0.85)";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(168, 85, 247, 0.55)";
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        ctx.fillStyle = "#d8b4fe";
+        ctx.font = "700 24px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif";
+        ctx.fillText("2. NATIONAL ID (FRONT)", 82, 990);
+
+        drawRoundedRect(ctx, 74, 1012, 492, 344, 16);
+        ctx.fillStyle = "#080612";
+        ctx.fill();
+        ctx.save();
+        drawRoundedRect(ctx, 74, 1012, 492, 344, 16);
+        ctx.clip();
+        drawImageContain(ctx, frontImg, 74, 1012, 492, 344, 8);
+        ctx.restore();
+
+        // 5. Frame 3: National ID Back
+        drawRoundedRect(ctx, 614, 944, 532, 434, 26);
+        ctx.fillStyle = "rgba(30, 22, 58, 0.85)";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(168, 85, 247, 0.55)";
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        ctx.fillStyle = "#d8b4fe";
+        ctx.font = "700 24px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif";
+        ctx.fillText("3. NATIONAL ID (BACK)", 642, 990);
+
+        drawRoundedRect(ctx, 634, 1012, 492, 344, 16);
+        ctx.fillStyle = "#080612";
+        ctx.fill();
+        ctx.save();
+        drawRoundedRect(ctx, 634, 1012, 492, 344, 16);
+        ctx.clip();
+        drawImageContain(ctx, backImg, 634, 1012, 492, 344, 8);
+        ctx.restore();
+
+        // 6. Bottom Info Footer Bar (Matching exact 3-column mockup layout)
+        drawRoundedRect(ctx, 54, 1412, 1092, 232, 24);
+        ctx.fillStyle = "rgba(18, 13, 38, 0.95)";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(212, 175, 55, 0.68)";
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        // Column 1: Stacked Phone Numbers (1. and 2.)
+        ctx.font = "700 36px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif";
+        ctx.fillText("📞", 82, 1542);
+
+        drawFittedText(ctx, "1. " + formatSpacedPhone(info.phone1), 140, 1510, 355, 29, "800", "#ffffff");
+        drawFittedText(ctx, "2. " + formatSpacedPhone(info.phone2), 140, 1568, 355, 29, "700", "#e2e8f0");
+
+        // Divider 1
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.16)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(516, 1454);
+        ctx.lineTo(516, 1602);
+        ctx.stroke();
+
+        // Column 2: Telegram Handle
+        ctx.font = "700 34px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif";
+        ctx.fillText("✈️", 544, 1540);
+        drawFittedText(ctx, info.tgUser, 598, 1540, 224, 29, "800", "#ffffff");
+
+        // Divider 2
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.16)";
+        ctx.beginPath();
+        ctx.moveTo(836, 1454);
+        ctx.lineTo(836, 1602);
+        ctx.stroke();
+
+        // Column 3: DesParty ID
+        ctx.font = "700 34px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif";
+        ctx.fillText("🪪", 862, 1542);
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "600 22px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif";
+        ctx.fillText("DesParty ID:", 916, 1506);
+        drawFittedText(ctx, info.despartyId, 916, 1558, 210, 30, "800", "#ffffff");
+
+        // 7. Bottom Security Line
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "600 19px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("✓ SECURE SUBMISSION   •   ALL DOCUMENTS ATTACHED   •   PROCESSED BY " + info.familyEn, W / 2, 1698);
+        ctx.textAlign = "left";
+
+        var dataUrl = canvas.toDataURL("image/jpeg", 0.92);
+        return {
+            dataUrl: dataUrl,
+            blob: dataURLToBlob(dataUrl)
+        };
+    });
+}
+
+// --- Form Submission ---
+exchangeForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    errorBox.style.display = "none";
+
+    if (!isServiceOpen()) {
+        formPage.style.display = "none";
+        closedPage.style.display = "block";
+        window.scrollTo(0, 0);
+        return;
+    }
+
+    var family = FAMILIES[selectedFamilyKey];
+
+    if (!finalImageSrc.front) {
+        showError("እባክዎ የናሽናል አይዲ የፊት ገጽ (Front) ፎቶ ይምረጡ።");
+        return;
+    }
+    if (!finalImageSrc.back) {
+        showError("እባክዎ የናሽናል አይዲ የኋላ ገጽ (Back) ፎቶ ይምረጡ።");
+        return;
+    }
+    if (!finalImageSrc.balance) {
+        showError("እባክዎ የዳይመንድ እና ኮይን ባላንስ ስክሪን ሻት ይምረጡ።");
+        return;
+    }
+    if (uploadedRaw.front === uploadedRaw.back || uploadedRaw.front === uploadedRaw.balance || uploadedRaw.back === uploadedRaw.balance) {
+        showError("❌ ተመሳሳይ ፎቶ ሁለት ቦታ ማስገባት አይቻልም! እባክዎ ሶስቱንም የተለያዩ ፎቶዎች ያስገቡ።");
+        return;
+    }
+
+    var phone1 = validateEthPhone9(document.getElementById("phone1").value.trim());
+    if (!phone1) {
+        showError("ዋናው ስልክ ቁጥር ከ +251 ቀጥሎ በ 9 የሚጀምር 9 አሃዝ (ምሳሌ፡ 911223344) መሆን አለበት።");
+        return;
+    }
+    var phone2 = validateEthPhone9(document.getElementById("phone2").value.trim());
+    if (!phone2) {
+        showError("ሁለተኛው ስልክ ቁጥር ከ +251 ቀጥሎ በ 9 የሚጀምር 9 አሃዝ (ምሳሌ፡ 922334455) መሆን አለበት።");
+        return;
+    }
+
+    var tgUser = document.getElementById("tg-username").value.trim().replace(/\s+/g, "");
+    if (!tgUser) {
+        showError("እባክዎ የቴሌግራም ዩዘር ኔምዎን ያስገቡ።");
+        return;
+    }
+    if (tgUser.charAt(0) !== "@") {
+        tgUser = "@" + tgUser;
+    }
+
+    var despartyId = document.getElementById("desparty-id").value.trim().replace(/\s+/g, "");
+    if (!/^\d+$/.test(despartyId)) {
+        showError("የደስ ፓርቲ አይዲ (DesParty ID) ቁጥር ብቻ መሆን አለበት።");
+        return;
+    }
+
+    if (!confirmCheck.checked) {
+        showError("እባክዎ መጀመሪያ ከታች ያለውን የማረጋገጫ ሳጥን (☑️) ይምረጡ።");
+        return;
+    }
+
+    var orderId = "#DP-" + Math.floor(1000 + Math.random() * 9000);
+    var timestamp = getEatTimestamp();
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "ካርዱን በማቀናበር ላይ...";
+
+    buildSummaryCard({
+        orderId: orderId,
+        familyEn: family.enName,
+        timestamp: timestamp,
+        balanceSrc: finalImageSrc.balance,
+        frontSrc: finalImageSrc.front,
+        backSrc: finalImageSrc.back,
+        phone1: phone1,
+        phone2: phone2,
+        tgUser: tgUser,
+        despartyId: despartyId
+    }).then(function (card) {
+        submitBtn.textContent = "ወደ ኤጀንቱ እየተላከ ነው...";
+
+        var tgCaption = "💎 <b>አዲስ የDesParty Exchange ጥያቄ</b>\n"
+            + "🔖 መለያ: <code>" + escapeHtml(orderId) + "</code>\n"
+            + "👑 ፋሚሊ: <b>" + escapeHtml(family.name) + "</b>\n"
+            + "🕒 ሰዓት: " + escapeHtml(timestamp) + "\n\n"
+            + "📞 ዋና ስልክ: <code>" + escapeHtml(phone1) + "</code>\n"
+            + "📱 ሁለተኛ ስልክ: <code>" + escapeHtml(phone2) + "</code>\n"
+            + "✈️ ቴሌግራም: " + escapeHtml(tgUser) + "\n"
+            + "🆔 DesParty ID: <code>" + escapeHtml(despartyId) + "</code>\n\n"
+            + "<i>👆 ቁጥሮቹን አንድ ጊዜ በመንካት Copy ማድረግ ይችላሉ</i>";
+
+        var fd = new FormData();
+        fd.append("chat_id", family.chatId);
+        fd.append("photo", card.blob, "exchange_card_" + orderId.replace("#", "") + ".jpg");
+        fd.append("caption", tgCaption);
+        fd.append("parse_mode", "HTML");
+
+        return fetch("https://api.telegram.org/bot" + family.botToken + "/sendPhoto", {
+            method: "POST",
+            body: fd
+        }).then(function (res) {
+            return res.json();
+        }).then(function (data) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "ላክ";
+            if (data.ok) {
+                orderIdPill.textContent = "የትዕዛዝ ቁጥር፦ " + orderId;
+                successDesc.textContent = "መረጃዎ በአንድ የተቀናበረ ካርድ ወደ " + family.name + " በተሳካ ሁኔታ ተልኳል። በቅርቡ እናገኝዎታለን።";
+                sentCardPreview.src = card.dataUrl;
+                sentCardPreview.style.display = "block";
+                agentChatBtn.href = "https://t.me/" + family.username;
+                formPage.style.display = "none";
+                successPage.style.display = "block";
+                window.scrollTo(0, 0);
+            } else {
+                showError("መላክ አልተቻለም፦ ኤጀንቱ የራሱን ቦት Start መጫኑን ያረጋግጡ።");
+            }
+        });
+    }).catch(function () {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "ላክ";
+        showError("የኢንተርኔት ግንኙነት የለም ወይም ካርዱን ማዘጋጀት አልተቻለም። እንደገና ይሞክሩ።");
+    });
+});
+</script>
+
+</body>
+</html>
