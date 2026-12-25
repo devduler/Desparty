@@ -930,6 +930,466 @@ exchangeForm.addEventListener("submit", function (e) {
             errorBox.textContent = "መላክ አልተቻለም፦ " + (data.description || "ቦቱን Start መጫንዎን ያረጋግጡ");
             errorBox.style.display = "block";
         }
+    <!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DesParty Exchange</title>
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle at top right, #311068, #0c0a1d 65%, #070510);
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+}
+.app-card {
+    width: 100%;
+    max-width: 430px;
+    background: rgba(24, 19, 48, 0.88);
+    border: 1px solid rgba(168, 85, 247, 0.35);
+    border-radius: 26px;
+    padding: 28px 22px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 30px rgba(139, 92, 246, 0.15);
+    backdrop-filter: blur(12px);
+}
+#welcome-page {
+    text-align: center;
+    padding: 16px 4px;
+}
+.badge {
+    display: inline-block;
+    background: rgba(168, 85, 247, 0.18);
+    border: 1px solid rgba(192, 132, 252, 0.45);
+    color: #d8b4fe;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 22px;
+    letter-spacing: 0.6px;
+}
+.logo-ring {
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 22px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7c3aed, #ec4899, #38bdf8);
+    padding: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 30px rgba(168, 85, 247, 0.5);
+    animation: pulseGlow 2.6s ease-in-out infinite;
+}
+.logo-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #130e29;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 46px;
+}
+@keyframes pulseGlow {
+    0%, 100% { transform: translateY(0); box-shadow: 0 0 22px rgba(168, 85, 247, 0.45); }
+    50% { transform: translateY(-6px); box-shadow: 0 0 38px rgba(236, 72, 153, 0.65); }
+}
+.welcome-en {
+    font-size: 25px;
+    font-weight: 800;
+    background: linear-gradient(90deg, #ffffff, #e9d5ff, #38bdf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+    line-height: 1.25;
+}
+.welcome-am {
+    font-size: 16px;
+    font-weight: 600;
+    color: #c4b5fd;
+    margin-bottom: 16px;
+}
+.welcome-note {
+    font-size: 14px;
+    line-height: 1.65;
+    color: #a5a3c2;
+    margin-bottom: 28px;
+}
+.main-btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    cursor: pointer;
+    background: linear-gradient(90deg, #7c3aed, #db2777);
+    box-shadow: 0 10px 24px rgba(219, 39, 119, 0.35);
+    transition: transform 0.15s, opacity 0.2s;
+}
+.main-btn:active {
+    transform: scale(0.97);
+}
+#form-page, #success-page {
+    display: none;
+}
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.top-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #f5f3ff;
+}
+.top-sub {
+    font-size: 12px;
+    color: #a78bfa;
+    margin-top: 2px;
+}
+.back-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #e2e8f0;
+    padding: 7px 13px;
+    border-radius: 10px;
+    font-size: 13px;
+    cursor: pointer;
+}
+.step-box {
+    background: rgba(15, 11, 34, 0.65);
+    border: 1px solid rgba(139, 92, 246, 0.22);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 14px;
+}
+.step-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #e9d5ff;
+    margin-bottom: 10px;
+}
+.step-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7c3aed, #ec4899);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.sub-label {
+    display: block;
+    font-size: 12px;
+    color: #a5a3c2;
+    margin: 8px 0 5px;
+}
+input[type="text"],
+input[type="tel"] {
+    width: 100%;
+    padding: 13px 14px;
+    border-radius: 11px;
+    border: 1px solid rgba(167, 139, 250, 0.25);
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    font-size: 15px;
+    outline: none;
+}
+input:focus {
+    border-color: #c084fc;
+    background: rgba(139, 92, 246, 0.1);
+}
+input::placeholder {
+    color: #6b6789;
+}
+.upload-area {
+    border: 2px dashed rgba(192, 132, 252, 0.5);
+    background: rgba(124, 58, 237, 0.08);
+    border-radius: 13px;
+    padding: 18px 12px;
+    text-align: center;
+    cursor: pointer;
+}
+.upload-icon {
+    font-size: 30px;
+    margin-bottom: 6px;
+}
+.upload-text {
+    font-size: 13px;
+    color: #cbd5e1;
+}
+#screenshot-input {
+    display: none;
+}
+#preview-img {
+    display: none;
+    width: 100%;
+    max-height: 210px;
+    object-fit: contain;
+    border-radius: 10px;
+    margin-top: 12px;
+    border: 1px solid rgba(192, 132, 252, 0.4);
+}
+.submit-btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 14px;
+    font-size: 17px;
+    font-weight: 700;
+    color: #ffffff;
+    cursor: pointer;
+    background: linear-gradient(90deg, #10b981, #059669);
+    box-shadow: 0 10px 24px rgba(16, 185, 129, 0.32);
+    margin-top: 6px;
+}
+.submit-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+.msg-box {
+    display: none;
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 11px;
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+}
+.msg-error {
+    background: rgba(239, 68, 68, 0.16);
+    border: 1px solid rgba(239, 68, 68, 0.55);
+    color: #fca5a5;
+}
+#success-page {
+    text-align: center;
+    padding: 20px 6px;
+}
+.success-icon {
+    font-size: 56px;
+    margin-bottom: 14px;
+}
+.success-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #34d399;
+    margin-bottom: 10px;
+}
+.success-desc {
+    font-size: 14px;
+    color: #cbd5e1;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+</style>
+</head>
+<body>
+
+<div class="app-card">
+
+    <div id="welcome-page">
+        <div class="badge">✨ FAST &amp; TRUSTED EXCHANGE</div>
+        <div class="logo-ring">
+            <div class="logo-inner">💎</div>
+        </div>
+        <h1 class="welcome-en">Welcome to DesParty Exchange</h1>
+        <p class="welcome-am">እንኳን ወደ ደስ ፓርቲ ኤክስቼንጅ በደህና መጡ</p>
+        <p class="welcome-note">
+            የዳይመንድ ኤክስቼንጅ አገልግሎት ለማግኘት ከታች ያለውን ቁልፍ በመጫን የዳይመንድ ባላንስ ስክሪን ሻት እና አስፈላጊ መረጃዎችን ይላኩ።
+        </p>
+        <button type="button" id="open-form-btn" class="main-btn">ወደ ፎርም ግባ →</button>
+    </div>
+
+    <div id="form-page">
+        <div class="top-bar">
+            <div>
+                <div class="top-title">💎 DesParty Exchange</div>
+                <div class="top-sub">መረጃዎን በትክክል ይሙሉ</div>
+            </div>
+            <button type="button" id="back-btn" class="back-btn">← ተመለስ</button>
+        </div>
+
+        <form id="exchange-form">
+            <div class="step-box">
+                <div class="step-label">
+                    <span class="step-num">1</span>
+                    <span>የዳይመንድ ባላንስ ስክሪን ሻት</span>
+                </div>
+                <div class="upload-area" id="upload-trigger">
+                    <div class="upload-icon">📸</div>
+                    <div class="upload-text" id="upload-text">የዳይመንድ ባላንስ ስክሪን ሻት ለመምረጥ እዚህ ይጫኑ</div>
+                    <img id="preview-img" alt="Balance Screenshot">
+                </div>
+                <input type="file" id="screenshot-input" accept="image/*">
+            </div>
+
+            <div class="step-box">
+                <div class="step-label">
+                    <span class="step-num">2</span>
+                    <span>ስልክ ቁጥሮች</span>
+                </div>
+                <label class="sub-label" for="phone1">ዋና ስልክ ቁጥር</label>
+                <input type="tel" id="phone1" placeholder="ምሳሌ፡ 0911..." required>
+                <label class="sub-label" for="phone2">ሁለተኛ ስልክ ቁጥር</label>
+                <input type="tel" id="phone2" placeholder="ምሳሌ፡ 0922..." required>
+            </div>
+
+            <div class="step-box">
+                <div class="step-label">
+                    <span class="step-num">3</span>
+                    <span>የቴሌግራም ዩዘር ኔም</span>
+                </div>
+                <input type="text" id="tg-username" placeholder="ምሳሌ፡ @username" required>
+            </div>
+
+            <div class="step-box">
+                <div class="step-label">
+                    <span class="step-num">4</span>
+                    <span>የደስ ፓርቲ አይዲ (DesParty ID)</span>
+                </div>
+                <input type="text" id="desparty-id" placeholder="የደስ ፓርቲ አይዲዎን ያስገቡ" required>
+            </div>
+
+            <button type="submit" id="submit-btn" class="submit-btn">ላክ</button>
+            <div id="error-box" class="msg-box msg-error"></div>
+        </form>
+    </div>
+
+    <div id="success-page">
+        <div class="success-icon">✅</div>
+        <h2 class="success-title">በተሳካ ሁኔታ ተልኳል!</h2>
+        <p class="success-desc">
+            መረጃዎ እና የዳይመንድ ባላንስ ስክሪን ሻትዎ ደርሶናል። በቅርቡ በቴሌግራም ወይም በስልክ እናገኝዎታለን።
+        </p>
+        <button type="button" id="new-form-btn" class="main-btn">ወደ መነሻ ተመለስ</button>
+    </div>
+
+</div>
+
+<script>
+var BOT_TOKEN = "9176016704:AAG29ccC5xJ64jQBeCj9vMpDHj8wogU7xjY";
+var CHAT_ID = "7236657457";
+
+var welcomePage = document.getElementById("welcome-page");
+var formPage = document.getElementById("form-page");
+var successPage = document.getElementById("success-page");
+var openFormBtn = document.getElementById("open-form-btn");
+var backBtn = document.getElementById("back-btn");
+var newFormBtn = document.getElementById("new-form-btn");
+var uploadTrigger = document.getElementById("upload-trigger");
+var fileInput = document.getElementById("screenshot-input");
+var previewImg = document.getElementById("preview-img");
+var uploadText = document.getElementById("upload-text");
+var exchangeForm = document.getElementById("exchange-form");
+var submitBtn = document.getElementById("submit-btn");
+var errorBox = document.getElementById("error-box");
+
+openFormBtn.addEventListener("click", function () {
+    welcomePage.style.display = "none";
+    formPage.style.display = "block";
+});
+
+backBtn.addEventListener("click", function () {
+    formPage.style.display = "none";
+    welcomePage.style.display = "block";
+});
+
+newFormBtn.addEventListener("click", function () {
+    exchangeForm.reset();
+    previewImg.style.display = "none";
+    uploadText.textContent = "የዳይመንድ ባላንስ ስክሪን ሻት ለመምረጥ እዚህ ይጫኑ";
+    successPage.style.display = "none";
+    welcomePage.style.display = "block";
+});
+
+uploadTrigger.addEventListener("click", function () {
+    fileInput.click();
+});
+
+fileInput.addEventListener("change", function () {
+    var file = this.files[0];
+    if (file) {
+        var reader = new FileReader();
+        reader.onload = function (e) {
+            previewImg.src = e.target.result;
+            previewImg.style.display = "block";
+            uploadText.textContent = "✅ ፎቶው ተመርጧል (ለመቀየር እንደገና ይጫኑ)";
+            errorBox.style.display = "none";
+        };
+        reader.readAsDataURL(file);
+    }
+});
+
+exchangeForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    errorBox.style.display = "none";
+
+    var photoFile = fileInput.files[0];
+    if (!photoFile) {
+        errorBox.textContent = "እባክዎ መጀመሪያ የዳይመንድ ባላንስ ስክሪን ሻት ይምረጡ።";
+        errorBox.style.display = "block";
+        return;
+    }
+
+    var phone1 = document.getElementById("phone1").value.trim();
+    var phone2 = document.getElementById("phone2").value.trim();
+    var tgUser = document.getElementById("tg-username").value.trim();
+    var despartyId = document.getElementById("desparty-id").value.trim();
+
+    var caption = "💎 አዲስ የDesParty Exchange ጥያቄ\n\n"
+        + "📞 ዋና ስልክ: " + phone1 + "\n"
+        + "📱 ሁለተኛ ስልክ: " + phone2 + "\n"
+        + "✈️ ቴሌግራም: " + tgUser + "\n"
+        + "🆔 DesParty ID: " + despartyId;
+
+    var formData = new FormData();
+    formData.append("chat_id", CHAT_ID);
+    formData.append("photo", photoFile);
+    formData.append("caption", caption);
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "እየተላከ ነው...";
+
+    fetch("https://api.telegram.org/bot" + BOT_TOKEN + "/sendPhoto", {
+        method: "POST",
+        body: formData
+    })
+    .then(function (response) {
+        return response.json();
+    })
+    .then(function (data) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "ላክ";
+        if (data.ok) {
+            formPage.style.display = "none";
+            successPage.style.display = "block";
+        } else {
+            errorBox.textContent = "መላክ አልተቻለም፦ " + (data.description || "ቦቱን Start መጫንዎን ያረጋግጡ");
+            errorBox.style.display = "block";
+        }
     })
     .catch(function () {
         submitBtn.disabled = false;
@@ -942,3 +1402,464 @@ exchangeForm.addEventListener("submit", function (e) {
 
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DesParty Exchange</title>
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle at top right, #311068, #0c0a1d 65%, #070510);
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+}
+.app-card {
+    width: 100%;
+    max-width: 430px;
+    background: rgba(24, 19, 48, 0.88);
+    border: 1px solid rgba(168, 85, 247, 0.35);
+    border-radius: 26px;
+    padding: 28px 22px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 30px rgba(139, 92, 246, 0.15);
+    backdrop-filter: blur(12px);
+}
+#welcome-page {
+    text-align: center;
+    padding: 16px 4px;
+}
+.badge {
+    display: inline-block;
+    background: rgba(168, 85, 247, 0.18);
+    border: 1px solid rgba(192, 132, 252, 0.45);
+    color: #d8b4fe;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 22px;
+    letter-spacing: 0.6px;
+}
+.logo-ring {
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 22px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7c3aed, #ec4899, #38bdf8);
+    padding: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 30px rgba(168, 85, 247, 0.5);
+    animation: pulseGlow 2.6s ease-in-out infinite;
+}
+.logo-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #130e29;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 46px;
+}
+@keyframes pulseGlow {
+    0%, 100% { transform: translateY(0); box-shadow: 0 0 22px rgba(168, 85, 247, 0.45); }
+    50% { transform: translateY(-6px); box-shadow: 0 0 38px rgba(236, 72, 153, 0.65); }
+}
+.welcome-en {
+    font-size: 25px;
+    font-weight: 800;
+    background: linear-gradient(90deg, #ffffff, #e9d5ff, #38bdf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+    line-height: 1.25;
+}
+.welcome-am {
+    font-size: 16px;
+    font-weight: 600;
+    color: #c4b5fd;
+    margin-bottom: 16px;
+}
+.welcome-note {
+    font-size: 14px;
+    line-height: 1.65;
+    color: #a5a3c2;
+    margin-bottom: 28px;
+}
+.main-btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    cursor: pointer;
+    background: linear-gradient(90deg, #7c3aed, #db2777);
+    box-shadow: 0 10px 24px rgba(219, 39, 119, 0.35);
+    transition: transform 0.15s, opacity 0.2s;
+}
+.main-btn:active {
+    transform: scale(0.97);
+}
+#form-page, #success-page {
+    display: none;
+}
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.top-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #f5f3ff;
+}
+.top-sub {
+    font-size: 12px;
+    color: #a78bfa;
+    margin-top: 2px;
+}
+.back-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #e2e8f0;
+    padding: 7px 13px;
+    border-radius: 10px;
+    font-size: 13px;
+    cursor: pointer;
+}
+.step-box {
+    background: rgba(15, 11, 34, 0.65);
+    border: 1px solid rgba(139, 92, 246, 0.22);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 14px;
+}
+.step-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #e9d5ff;
+    margin-bottom: 10px;
+}
+.step-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7c3aed, #ec4899);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.sub-label {
+    display: block;
+    font-size: 12px;
+    color: #a5a3c2;
+    margin: 8px 0 5px;
+}
+input[type="text"],
+input[type="tel"] {
+    width: 100%;
+    padding: 13px 14px;
+    border-radius: 11px;
+    border: 1px solid rgba(167, 139, 250, 0.25);
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    font-size: 15px;
+    outline: none;
+}
+input:focus {
+    border-color: #c084fc;
+    background: rgba(139, 92, 246, 0.1);
+}
+input::placeholder {
+    color: #6b6789;
+}
+.upload-area {
+    border: 2px dashed rgba(192, 132, 252, 0.5);
+    background: rgba(124, 58, 237, 0.08);
+    border-radius: 13px;
+    padding: 18px 12px;
+    text-align: center;
+    cursor: pointer;
+}
+.upload-icon {
+    font-size: 30px;
+    margin-bottom: 6px;
+}
+.upload-text {
+    font-size: 13px;
+    color: #cbd5e1;
+}
+#screenshot-input {
+    display: none;
+}
+#preview-img {
+    display: none;
+    width: 100%;
+    max-height: 210px;
+    object-fit: contain;
+    border-radius: 10px;
+    margin-top: 12px;
+    border: 1px solid rgba(192, 132, 252, 0.4);
+}
+.submit-btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 14px;
+    font-size: 17px;
+    font-weight: 700;
+    color: #ffffff;
+    cursor: pointer;
+    background: linear-gradient(90deg, #10b981, #059669);
+    box-shadow: 0 10px 24px rgba(16, 185, 129, 0.32);
+    margin-top: 6px;
+}
+.submit-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+.msg-box {
+    display: none;
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 11px;
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+}
+.msg-error {
+    background: rgba(239, 68, 68, 0.16);
+    border: 1px solid rgba(239, 68, 68, 0.55);
+    color: #fca5a5;
+}
+#success-page {
+    text-align: center;
+    padding: 20px 6px;
+}
+.success-icon {
+    font-size: 56px;
+    margin-bottom: 14px;
+}
+.success-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #34d399;
+    margin-bottom: 10px;
+}
+.success-desc {
+    font-size: 14px;
+    color: #cbd5e1;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+</style>
+</head>
+<body>
+
+<div class="app-card">
+
+    <div id="welcome-page">
+        <div class="badge">✨ FAST &amp; TRUSTED EXCHANGE</div>
+        <div class="logo-ring">
+            <div class="logo-inner">💎</div>
+        </div>
+        <h1 class="welcome-en">Welcome to DesParty Exchange</h1>
+        <p class="welcome-am">እንኳን ወደ ደስ ፓርቲ ኤክስቼንጅ በደህና መጡ</p>
+        <p class="welcome-note">
+            የዳይመንድ ኤክስቼንጅ አገልግሎት ለማግኘት ከታች ያለውን ቁልፍ በመጫን የዳይመንድ ባላንስ ስክሪን ሻት እና አስፈላጊ መረጃዎችን ይላኩ።
+        </p>
+        <button type="button" id="open-form-btn" class="main-btn">ወደ ፎርም ግባ →</button>
+    </div>
+
+    <div id="form-page">
+        <div class="top-bar">
+            <div>
+                <div class="top-title">💎 DesParty Exchange</div>
+                <div class="top-sub">መረጃዎን በትክክል ይሙሉ</div>
+            </div>
+            <button type="button" id="back-btn" class="back-btn">← ተመለስ</button>
+        </div>
+
+        <form id="exchange-form">
+            <div class="step-box">
+                <div class="step-label">
+                    <span class="step-num">1</span>
+                    <span>የዳይመንድ ባላንስ ስክሪን ሻት</span>
+                </div>
+                <div class="upload-area" id="upload-trigger">
+                    <div class="upload-icon">📸</div>
+                    <div class="upload-text" id="upload-text">የዳይመንድ ባላንስ ስክሪን ሻት ለመምረጥ እዚህ ይጫኑ</div>
+                    <img id="preview-img" alt="Balance Screenshot">
+                </div>
+                <input type="file" id="screenshot-input" accept="image/*">
+            </div>
+
+            <div class="step-box">
+                <div class="step-label">
+                    <span class="step-num">2</span>
+                    <span>ስልክ ቁጥሮች</span>
+                </div>
+                <label class="sub-label" for="phone1">ዋና ስልክ ቁጥር</label>
+                <input type="tel" id="phone1" placeholder="ምሳሌ፡ 0911..." required>
+                <label class="sub-label" for="phone2">ሁለተኛ ስልክ ቁጥር</label>
+                <input type="tel" id="phone2" placeholder="ምሳሌ፡ 0922..." required>
+            </div>
+
+            <div class="step-box">
+                <div class="step-label">
+                    <span class="step-num">3</span>
+                    <span>የቴሌግራም ዩዘር ኔም</span>
+                </div>
+                <input type="text" id="tg-username" placeholder="ምሳሌ፡ @username" required>
+            </div>
+
+            <div class="step-box">
+                <div class="step-label">
+                    <span class="step-num">4</span>
+                    <span>የደስ ፓርቲ አይዲ (DesParty ID)</span>
+                </div>
+                <input type="text" id="desparty-id" placeholder="የደስ ፓርቲ አይዲዎን ያስገቡ" required>
+            </div>
+
+            <button type="submit" id="submit-btn" class="submit-btn">ላክ</button>
+            <div id="error-box" class="msg-box msg-error"></div>
+        </form>
+    </div>
+
+    <div id="success-page">
+        <div class="success-icon">✅</div>
+        <h2 class="success-title">በተሳካ ሁኔታ ተልኳል!</h2>
+        <p class="success-desc">
+            መረጃዎ እና የዳይመንድ ባላንስ ስክሪን ሻትዎ ደርሶናል። በቅርቡ በቴሌግራም ወይም በስልክ እናገኝዎታለን።
+        </p>
+        <button type="button" id="new-form-btn" class="main-btn">ወደ መነሻ ተመለስ</button>
+    </div>
+
+</div>
+
+<script>
+var BOT_TOKEN = "9176016704:AAG29ccC5xJ64jQBeCj9vMpDHj8wogU7xjY";
+var CHAT_ID = "7236657457";
+
+var welcomePage = document.getElementById("welcome-page");
+var formPage = document.getElementById("form-page");
+var successPage = document.getElementById("success-page");
+var openFormBtn = document.getElementById("open-form-btn");
+var backBtn = document.getElementById("back-btn");
+var newFormBtn = document.getElementById("new-form-btn");
+var uploadTrigger = document.getElementById("upload-trigger");
+var fileInput = document.getElementById("screenshot-input");
+var previewImg = document.getElementById("preview-img");
+var uploadText = document.getElementById("upload-text");
+var exchangeForm = document.getElementById("exchange-form");
+var submitBtn = document.getElementById("submit-btn");
+var errorBox = document.getElementById("error-box");
+
+openFormBtn.addEventListener("click", function () {
+    welcomePage.style.display = "none";
+    formPage.style.display = "block";
+});
+
+backBtn.addEventListener("click", function () {
+    formPage.style.display = "none";
+    welcomePage.style.display = "block";
+});
+
+newFormBtn.addEventListener("click", function () {
+    exchangeForm.reset();
+    previewImg.style.display = "none";
+    uploadText.textContent = "የዳይመንድ ባላንስ ስክሪን ሻት ለመምረጥ እዚህ ይጫኑ";
+    successPage.style.display = "none";
+    welcomePage.style.display = "block";
+});
+
+uploadTrigger.addEventListener("click", function () {
+    fileInput.click();
+});
+
+fileInput.addEventListener("change", function () {
+    var file = this.files[0];
+    if (file) {
+        var reader = new FileReader();
+        reader.onload = function (e) {
+            previewImg.src = e.target.result;
+            previewImg.style.display = "block";
+            uploadText.textContent = "✅ ፎቶው ተመርጧል (ለመቀየር እንደገና ይጫኑ)";
+            errorBox.style.display = "none";
+        };
+        reader.readAsDataURL(file);
+    }
+});
+
+exchangeForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    errorBox.style.display = "none";
+
+    var photoFile = fileInput.files[0];
+    if (!photoFile) {
+        errorBox.textContent = "እባክዎ መጀመሪያ የዳይመንድ ባላንስ ስክሪን ሻት ይምረጡ።";
+        errorBox.style.display = "block";
+        return;
+    }
+
+    var phone1 = document.getElementById("phone1").value.trim();
+    var phone2 = document.getElementById("phone2").value.trim();
+    var tgUser = document.getElementById("tg-username").value.trim();
+    var despartyId = document.getElementById("desparty-id").value.trim();
+
+    var caption = "💎 አዲስ የDesParty Exchange ጥያቄ\n\n"
+        + "📞 ዋና ስልክ: " + phone1 + "\n"
+        + "📱 ሁለተኛ ስልክ: " + phone2 + "\n"
+        + "✈️ ቴሌግራም: " + tgUser + "\n"
+        + "🆔 DesParty ID: " + despartyId;
+
+    var formData = new FormData();
+    formData.append("chat_id", CHAT_ID);
+    formData.append("photo", photoFile);
+    formData.append("caption", caption);
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "እየተላከ ነው...";
+
+    fetch("https://api.telegram.org/bot" + BOT_TOKEN + "/sendPhoto", {
+        method: "POST",
+        body: formData
+    })
+    .then(function (response) {
+        return response.json();
+    })
+    .then(function (data) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "ላክ";
+        if (data.ok) {
+            formPage.style.display = "none";
+            successPage.style.display = "block";
+        } else {
+            errorBox.textContent = "መላክ አልተቻለም፦ " + (data.description || "ቦቱን Start መጫንዎን ያረጋግጡ");
+            errorBox.style.display = "block";
+        }
+    
